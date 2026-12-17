@@ -1,0 +1,80 @@
+{
+  "train_pace": {
+    "count": 838,
+    "mae_seconds": 0.6609516770117991,
+    "rmse_seconds": 0.9619776660039526,
+    "bias_seconds": -0.0958298031517531,
+    "median_absolute_error_seconds": 0.46491129112017404
+  },
+  "validation_zero_shot": {
+    "count": 1109,
+    "mae_seconds": 1.6312685942395475,
+    "rmse_seconds": 2.037910315160979,
+    "bias_seconds": 1.4608508651021939,
+    "median_absolute_error_seconds": 1.5907161107821253
+  },
+  "validation_later_laps_zero_shot": {
+    "count": 1009,
+    "mae_seconds": 1.6466300617420992,
+    "rmse_seconds": 2.0763988688087367,
+    "bias_seconds": 1.4617645338451772,
+    "median_absolute_error_seconds": 1.5977673741779626
+  },
+  "validation_later_laps_causal_offset": {
+    "count": 1009,
+    "mae_seconds": 0.7553901646493617,
+    "rmse_seconds": 1.4856222228661033,
+    "bias_seconds": -0.09523588227876877,
+    "median_absolute_error_seconds": 0.5320809179415278
+  },
+  "validation_later_laps_early_median": {
+    "count": 1009,
+    "mae_seconds": 1.087599603567889,
+    "rmse_seconds": 1.711422143777534,
+    "bias_seconds": 0.7176015857284441,
+    "median_absolute_error_seconds": 0.914999999999992
+  },
+  "phase_sample_counts": {
+    "SC": 4,
+    "VSC": 10
+  },
+  "pit_sample_counts": {
+    "SC": 15,
+    "VSC": 5,
+    "GREEN": 3
+  },
+  "validation_green_pit_pair_count": 23,
+  "validation_pit_pairs_zero_shot": {
+    "count": 23,
+    "mae_seconds": 7.566312608161464,
+    "rmse_seconds": 16.58885753240232,
+    "bias_seconds": 0.6462806724970562,
+    "median_absolute_error_seconds": 3.830611290393392
+  },
+  "validation_pit_pairs_causal_offset": {
+    "count": 23,
+    "mae_seconds": 5.973965283498506,
+    "rmse_seconds": 17.210087215577854,
+    "bias_seconds": -2.50028788771388,
+    "median_absolute_error_seconds": 2.0280996700924447
+  },
+  "validation_race_zero_shot": {
+    "count": 7,
+    "mae_seconds": 121.38208537426947,
+    "rmse_seconds": 125.57421531493726,
+    "bias_seconds": 121.38208537426947,
+    "median_absolute_error_seconds": 110.39574290608562
+  },
+  "validation_race_causal_offset": {
+    "count": 7,
+    "mae_seconds": 39.87226918205163,
+    "rmse_seconds": 43.87433281343166,
+    "bias_seconds": 39.87226918205163,
+    "median_absolute_error_seconds": 45.01337337968289
+  },
+  "clean_train_compound_counts": {
+    "HARD": 478,
+    "MEDIUM": 319,
+    "SOFT": 41
+  }
+}

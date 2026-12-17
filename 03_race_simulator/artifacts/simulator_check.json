@@ -1,0 +1,21 @@
+{
+  "gymnasium_checks": "passed",
+  "masked_random_races": 16,
+  "race_laps": 62,
+  "scenario": "Deterministic synthetic SC/VSC lap windows",
+  "phase_windows": [
+    [
+      20,
+      22,
+      "SC"
+    ],
+    [
+      43,
+      44,
+      "VSC"
+    ]
+  ],
+  "pit_on_sc_lap_21_seconds": 6494.678838570162,
+  "pit_on_green_lap_30_seconds": 6504.8641570663185,
+  "early_stop_time_saved_seconds": 10.18531849615647
+}

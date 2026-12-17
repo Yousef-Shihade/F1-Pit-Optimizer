@@ -1,0 +1,204 @@
+{
+  "protocol_version": 1,
+  "model_sha256": "53f3cf86017a1aee994bc852a0751e2fa40945a906fcfe11b6edacb10dc41b13",
+  "episodes_per_trial": 3000,
+  "seeds": [
+    17,
+    29
+  ],
+  "learning_rates": [
+    0.05,
+    0.1
+  ],
+  "age_widths": [
+    3,
+    5
+  ],
+  "exploration_schedule_episodes": 6000,
+  "selected_learning_rate": 0.05,
+  "selected_age_width": 3,
+  "grid_mean_savings": [
+    {
+      "learning_rate": 0.05,
+      "age_width": 3,
+      "mean_saved_seconds": 0.3881409992069642
+    },
+    {
+      "learning_rate": 0.05,
+      "age_width": 5,
+      "mean_saved_seconds": 0.20870958756744548
+    },
+    {
+      "learning_rate": 0.1,
+      "age_width": 3,
+      "mean_saved_seconds": 0.0877043120292278
+    },
+    {
+      "learning_rate": 0.1,
+      "age_width": 5,
+      "mean_saved_seconds": 0.06887009354191183
+    }
+  ],
+  "trial_scores": [
+    {
+      "variant": "q_age",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": 0.5462928037258479,
+      "states": 15218,
+      "unseen_fraction": 0.038978494623655914,
+      "learning_rate": 0.05,
+      "age_width": 3
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": 0.15453919866855395,
+      "states": 33038,
+      "unseen_fraction": 0.3359375,
+      "learning_rate": 0.05,
+      "age_width": 3
+    },
+    {
+      "variant": "q_age",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": 0.6371234316268518,
+      "states": 15347,
+      "unseen_fraction": 0.04662298387096774,
+      "learning_rate": 0.05,
+      "age_width": 3
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": 0.21460856280660323,
+      "states": 33138,
+      "unseen_fraction": 0.1507896505376344,
+      "learning_rate": 0.05,
+      "age_width": 3
+    },
+    {
+      "variant": "q_age",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": 0.05519076143641636,
+      "states": 11193,
+      "unseen_fraction": 0.023269489247311828,
+      "learning_rate": 0.05,
+      "age_width": 5
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": 0.31428445331469845,
+      "states": 25317,
+      "unseen_fraction": 0.21480174731182797,
+      "learning_rate": 0.05,
+      "age_width": 5
+    },
+    {
+      "variant": "q_age",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": 0.20049985387938327,
+      "states": 11193,
+      "unseen_fraction": 0.012264784946236559,
+      "learning_rate": 0.05,
+      "age_width": 5
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": 0.2648632816392838,
+      "states": 25134,
+      "unseen_fraction": 0.11231518817204302,
+      "learning_rate": 0.05,
+      "age_width": 5
+    },
+    {
+      "variant": "q_age",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": 0.33722910972084225,
+      "states": 15173,
+      "unseen_fraction": 0.11878360215053764,
+      "learning_rate": 0.1,
+      "age_width": 3
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": 0.07086348686072579,
+      "states": 33139,
+      "unseen_fraction": 0.2693212365591398,
+      "learning_rate": 0.1,
+      "age_width": 3
+    },
+    {
+      "variant": "q_age",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": -0.22638049354527348,
+      "states": 15185,
+      "unseen_fraction": 0.04485887096774194,
+      "learning_rate": 0.1,
+      "age_width": 3
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": 0.1691051450806166,
+      "states": 33085,
+      "unseen_fraction": 0.1609543010752688,
+      "learning_rate": 0.1,
+      "age_width": 3
+    },
+    {
+      "variant": "q_age",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": -0.04216887584892959,
+      "states": 11300,
+      "unseen_fraction": 0.11542338709677419,
+      "learning_rate": 0.1,
+      "age_width": 5
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 17,
+      "episode": 3000,
+      "mean_saved_seconds": 0.29241972027951135,
+      "states": 25158,
+      "unseen_fraction": 0.21555779569892472,
+      "learning_rate": 0.1,
+      "age_width": 5
+    },
+    {
+      "variant": "q_age",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": 0.004486307073108264,
+      "states": 11177,
+      "unseen_fraction": 0.019909274193548387,
+      "learning_rate": 0.1,
+      "age_width": 5
+    },
+    {
+      "variant": "q_pace",
+      "training_seed": 29,
+      "episode": 3000,
+      "mean_saved_seconds": 0.0207432226639573,
+      "states": 25276,
+      "unseen_fraction": 0.13323252688172044,
+      "learning_rate": 0.1,
+      "age_width": 5
+    }
+  ]
+}

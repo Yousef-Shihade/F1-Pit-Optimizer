@@ -1,0 +1,3 @@
+# Preserve exact bytes used by the frozen training manifest.
+03_race_simulator/artifacts/model.json -text whitespace=cr-at-eol
+*.npz binary

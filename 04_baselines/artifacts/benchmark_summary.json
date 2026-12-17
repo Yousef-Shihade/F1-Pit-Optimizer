@@ -1,0 +1,174 @@
+{
+  "protocol_version": 1,
+  "model_sha256": "53f3cf86017a1aee994bc852a0751e2fa40945a906fcfe11b6edacb10dc41b13",
+  "development_per_family": 128,
+  "validation_per_family": 64,
+  "fixed_expected_seconds_on_development": 6313.917206103025,
+  "fixed_stops": [
+    {
+      "lap": 28,
+      "compound": "SOFT"
+    }
+  ],
+  "results": {
+    "predictable_wear": {
+      "paired_races": 64,
+      "mean_seconds": {
+        "fixed": 6222.486783282478,
+        "rolling_age": 6222.887783843226,
+        "rolling_pace": 6224.850437050491
+      },
+      "mean_stops": {
+        "fixed": 1.0,
+        "rolling_age": 1.0,
+        "rolling_pace": 1.0
+      },
+      "relative_to_fixed": {
+        "rolling_age": {
+          "mean_saved_seconds": -0.40100056074582824,
+          "median_saved_seconds": -0.057683709143475426,
+          "bootstrap_95_ci": [
+            -0.9811836229304244,
+            0.2114209905711818
+          ],
+          "win_fraction": 0.453125
+        },
+        "rolling_pace": {
+          "mean_saved_seconds": -2.3636537680083762,
+          "median_saved_seconds": -2.353121574029501,
+          "bootstrap_95_ci": [
+            -3.1603258894255952,
+            -1.5627944538802157
+          ],
+          "win_fraction": 0.25
+        }
+      },
+      "pace_minus_age_savings": -1.962653207262548
+    },
+    "fast_wear": {
+      "paired_races": 64,
+      "mean_seconds": {
+        "fixed": 6278.81363982689,
+        "rolling_age": 6278.846241743726,
+        "rolling_pace": 6278.874580309366
+      },
+      "mean_stops": {
+        "fixed": 1.0,
+        "rolling_age": 1.0,
+        "rolling_pace": 1.4375
+      },
+      "relative_to_fixed": {
+        "rolling_age": {
+          "mean_saved_seconds": -0.03260191683676794,
+          "median_saved_seconds": -0.12461604668260406,
+          "bootstrap_95_ci": [
+            -0.6180688916622603,
+            0.5684718035200679
+          ],
+          "win_fraction": 0.46875
+        },
+        "rolling_pace": {
+          "mean_saved_seconds": -0.06094048247952344,
+          "median_saved_seconds": -0.5038126957970235,
+          "bootstrap_95_ci": [
+            -1.0875172604898473,
+            0.9219753707831658
+          ],
+          "win_fraction": 0.421875
+        }
+      },
+      "pace_minus_age_savings": -0.028338565642755498
+    },
+    "safety_car": {
+      "paired_races": 64,
+      "mean_seconds": {
+        "fixed": 6423.684239454415,
+        "rolling_age": 6420.86856460153,
+        "rolling_pace": 6415.409073216074
+      },
+      "mean_stops": {
+        "fixed": 1.0,
+        "rolling_age": 1.453125,
+        "rolling_pace": 1.375
+      },
+      "relative_to_fixed": {
+        "rolling_age": {
+          "mean_saved_seconds": 2.815674852883788,
+          "median_saved_seconds": 0.0,
+          "bootstrap_95_ci": [
+            -0.9274719865733418,
+            6.669965415638568
+          ],
+          "win_fraction": 0.484375
+        },
+        "rolling_pace": {
+          "mean_saved_seconds": 8.275166238339537,
+          "median_saved_seconds": 7.591327424269366,
+          "bootstrap_95_ci": [
+            4.245136548292284,
+            12.254987318317829
+          ],
+          "win_fraction": 0.625
+        }
+      },
+      "pace_minus_age_savings": 5.459491385455749
+    }
+  },
+  "exact_planner_check": {
+    "small_race_laps": 6,
+    "legal_schedules_enumerated": 450,
+    "enumeration_seconds": 724.6058421011163,
+    "dp_seconds": 724.6058421011164,
+    "full_race_laps": 62,
+    "known_phase_windows": [
+      [
+        20,
+        22,
+        "SC"
+      ],
+      [
+        43,
+        44,
+        "VSC"
+      ]
+    ],
+    "full_dp_seconds": 6459.635940352963,
+    "full_environment_seconds": 6459.635940352963,
+    "full_optimal_stops": [
+      {
+        "lap": 20,
+        "compound": "SOFT"
+      }
+    ]
+  },
+  "example_seed": 202000001,
+  "example_stops": {
+    "fixed": [
+      {
+        "lap": 28,
+        "compound": "SOFT"
+      }
+    ],
+    "rolling_age": [
+      {
+        "lap": 21,
+        "compound": "SOFT"
+      }
+    ],
+    "rolling_pace": [
+      {
+        "lap": 21,
+        "compound": "SOFT"
+      },
+      {
+        "lap": 45,
+        "compound": "MEDIUM"
+      }
+    ]
+  },
+  "example_saved_seconds": {
+    "fixed": 0.0,
+    "rolling_age": 39.35221832975276,
+    "rolling_pace": 16.33794558364025
+  }
+}

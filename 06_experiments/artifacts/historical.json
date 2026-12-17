@@ -1,0 +1,37 @@
+{
+  "zero_shot": {
+    "count": 1020,
+    "mae_seconds": 2.4215370542635757,
+    "rmse_seconds": 2.7687660194069,
+    "bias_seconds": 2.2326280160252026,
+    "median_absolute_error_seconds": 2.3685851275720893
+  },
+  "median": {
+    "count": 1020,
+    "mae_seconds": 1.5408872549019612,
+    "rmse_seconds": 2.0183440356090023,
+    "bias_seconds": 1.3303637254901965,
+    "median_absolute_error_seconds": 1.3355000000000032
+  },
+  "adjusted": {
+    "count": 1020,
+    "mae_seconds": 1.1314433823089212,
+    "rmse_seconds": 1.6834591569271826,
+    "bias_seconds": 0.6999187214609955,
+    "median_absolute_error_seconds": 0.9829643319577244
+  },
+  "raw_prediction": {
+    "count": 9,
+    "mae_seconds": 174.28183336412036,
+    "rmse_seconds": 177.43478051521933,
+    "bias_seconds": 174.28183336412036,
+    "median_absolute_error_seconds": 185.91820387533062
+  },
+  "causal_prediction": {
+    "count": 9,
+    "mae_seconds": 58.05861017590986,
+    "rmse_seconds": 61.39172692593877,
+    "bias_seconds": 58.05861017590986,
+    "median_absolute_error_seconds": 51.436662141085435
+  }
+}

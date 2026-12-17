@@ -1,0 +1,27 @@
+{
+  "circuit": "Singapore",
+  "source": "OpenF1",
+  "splits": [
+    {
+      "role": "train",
+      "year": 2023,
+      "session_key": 9165,
+      "snapshot": "openf1_9165.json",
+      "sha256": "16f3c6516dc09b9417f62b5bb26e0b9ed557de2146aceb12f6c1b62adf7240c1"
+    },
+    {
+      "role": "validation",
+      "year": 2024,
+      "session_key": 9606,
+      "snapshot": "openf1_9606.json",
+      "sha256": "a3913b80f5a9c92dda8c37bd51c26a830fc15b68fbcadff5025456e29f9c2ed3"
+    },
+    {
+      "role": "test",
+      "year": 2025,
+      "session_key": 9896,
+      "snapshot": "openf1_9896.json",
+      "sha256": "025edadc99ef9d5dcf4093b131c396be870754d3c5256e003937f2583ec2dabb"
+    }
+  ]
+}
