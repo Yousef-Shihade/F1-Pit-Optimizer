@@ -1,18 +1,45 @@
 # Adaptive Formula 1 Pit Strategy
 
+This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
+
+## Key findings
+
 [Pace-aware Double DQN](06_experiments/learning_study/README.md#pace-aware-double-dqn) saved 10.12 seconds against fixed on safety-car races but lost 7.83 seconds under predictable wear. The equal-family advantage over fixed remains uncertain.
 
 [Independent training replication](06_experiments/learning_study/README.md#independent-training-replication) found no reliable gain beyond initialization across 12 new agents and 2,048 safety-car races. Estimated savings were -0.03 seconds per race (95% interval from -0.29 to +0.24). Earlier comparisons below use the original three agents.
 
-This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
-
 **What did learning add?** Across 128 held-out safety-car scenarios, the age-only Q learner saved 2.98 seconds per race against the fixed plan. Its model-informed starting policy already saved 2.39 seconds. The additional 0.59 seconds from training has a paired 95% interval of −0.38 to +1.63 seconds. The rolling pace planner was fastest in that scenario family. [Test results and controlled comparisons](06_experiments/README.md)
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["OpenF1 timing and stint data"] --> B["Singapore 2023 calibration"]
+    B --> C["Gymnasium race simulator"]
+    D["Seeded wear, cautions and noise"] --> C
+    C -->|"Lap observation and legal actions"| E["Strategy"]
+    E -->|"Stay out or pit for a compound"| C
+    F["Fixed schedule and rolling planners"] --> E
+    G["Tabular Q-learning and Double DQN"] --> E
+    C -->|"Elapsed time and stop history"| H["Paired strategy evaluation"]
+    C -->|"Lap cost and next observation"| G
+    B --> I["Historical checks"]
+    J["2024 validation and 2025 replay"] --> I
+    H --> K["Time savings, uncertainty and pit behavior"]
+```
+
+During training, learners update after each transition or replay batch. During evaluation, policies stay frozen and face the same simulated race conditions. Historical replay checks the timing model independently of the policy comparison.
+
+## Installation
+
+Use Python 3.12. The [root requirements](requirements.txt) include PyTorch for neural training and tests. For a full installation, run `python -m pip install -r requirements.txt` inside an activated virtual environment. The [learning study](06_experiments/learning_study/README.md#reproduce) also documents a CPU-only PyTorch installation.
 
 ## Run the frozen policies
 
 From the repository root in an isolated Python 3.12 environment, the following commands reproduce the simulated comparisons using the saved model and policy tables. This path needs no historical downloads or retraining.
 
 ```powershell
+# Lightweight installation for offline evaluation
 py -3.12 -m venv 06_experiments/.venv
 $python = ".\06_experiments\.venv\Scripts\python.exe"
 & $python -m pip install -r 03_race_simulator/requirements.txt
@@ -42,7 +69,6 @@ All stages contain their methodology, outputs and limitations. The artifacts and
 | 4. Implement baselines | [Pit strategy benchmarks](04_baselines/README.md) | Exact DP verification, fixed schedule, and rolling age and pace planners evaluated on paired validation scenarios |
 | 5. Train the RL agent | [Reinforcement learning policies](05_rl_training/README.md) | Verified tabular Q-learning, six runs with three matched seeds, selected policies, and paired validation |
 | 6. Evaluate the strategies | [Held-out evaluation](06_experiments/README.md) | Paired test comparisons, stress tests and Singapore 2025 replay |
-| 7. Report | `07_report/` | Technical report and reproducibility instructions (planned) |
 
 ## Data acquisition
 
@@ -118,3 +144,7 @@ An isolated reconstruction from the 15 cached historical snapshots reproduced al
 The review also added 72,000 validation-only exploration episodes, comparisons with the initialized policy, paired caution-removal experiments and an analysis of historical tire-age coverage. The [training results](05_rl_training/README.md) and [held-out evaluation](06_experiments/README.md) document these additions and their limitations.
 
 The follow-up study adds seven tests and a frozen replay of 6,144 race records. A [separate validation study](06_experiments/learning_study/README.md#how-sensitive-was-double-dqn) compares four Double DQN settings at two training budgets. All four trailed the fixed schedule on average.
+
+## License
+
+The project code is available under the [MIT License](LICENSE). Third-party data and dependencies remain subject to their respective terms.

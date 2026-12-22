@@ -1,0 +1,4 @@
+# Python 3.12 | simulation, analysis and frozen policy inference
+-r 03_race_simulator/requirements.txt
+# Neural training and network tests
+torch==2.8.0
