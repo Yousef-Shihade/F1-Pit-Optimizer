@@ -1,5 +1,9 @@
 # Adaptive Formula 1 Pit Strategy
 
+[Pace-aware Double DQN](06_experiments/learning_study/README.md#pace-aware-double-dqn) saved 10.12 seconds against fixed on safety-car races but lost 7.83 seconds under predictable wear. The equal-family advantage over fixed remains uncertain.
+
+[Independent training replication](06_experiments/learning_study/README.md#independent-training-replication) found no reliable gain beyond initialization across 12 new agents and 2,048 safety-car races. Estimated savings were -0.03 seconds per race (95% interval from -0.29 to +0.24). Earlier comparisons below use the original three agents.
+
 This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
 
 **What did learning add?** Across 128 held-out safety-car scenarios, the age-only Q learner saved 2.98 seconds per race against the fixed plan. Its model-informed starting policy already saved 2.39 seconds. The additional 0.59 seconds from training has a paired 95% interval of −0.38 to +1.63 seconds. The rolling pace planner was fastest in that scenario family. [Test results and controlled comparisons](06_experiments/README.md)
@@ -16,6 +20,7 @@ $python = ".\06_experiments\.venv\Scripts\python.exe"
 & $python 06_experiments/analyze.py --simulation-only
 & $python 06_experiments/learning_effect.py
 & $python 06_experiments/test_integrity.py
+& $python 06_experiments/learning_study/compare.py --verify-frozen
 ```
 
 ### Reading guide
@@ -25,7 +30,7 @@ $python = ".\06_experiments\.venv\Scripts\python.exe"
 - Read the training section for the learning algorithm, hyperparameter experiments and checkpoint selection.
 - Finish with the held-out evaluation, including the comparison with the untrained initialized policy, to understand the measured contribution of Q-learning.
 
-All stages contain their methodology, outputs and limitations. The artifacts and figures preserve the completed experiments. Raw OpenF1 snapshots and detailed generated race records are local data under ignored output directories.
+All stages contain their methodology, outputs and limitations. The artifacts and figures preserve the completed experiments. Raw OpenF1 snapshots and the original study's detailed race records are local data under ignored output directories.
 
 ## Repository structure
 
@@ -77,7 +82,7 @@ The age-only learned policy saves 3.04 seconds relative to the fixed schedule du
 
 ## Reproduce the simulator and policy experiments
 
-For a full rebuild in an isolated Python 3.12 environment, start in the repository root. The first data collection requires internet access. Compare downloaded session hashes against the frozen manifest before interpreting differences. The scripts regenerate artifacts in place, so use a separate working copy to preserve the reference files.
+For a rebuild of the original study in an isolated Python 3.12 environment, start in the repository root. The first data collection requires internet access. Compare downloaded session hashes against the frozen manifest before interpreting differences. The scripts regenerate artifacts in place, so use a separate working copy to preserve the reference files.
 
 ```powershell
 python -m pip install -r 03_race_simulator/requirements.txt
@@ -96,6 +101,8 @@ python 06_experiments/learning_effect.py
 python 06_experiments/test_integrity.py
 ```
 
+For the additional tabular controls and neural experiments, follow the [follow-up run instructions](06_experiments/learning_study/README.md#reproduce). These include the CPU PyTorch dependency and the validation grid.
+
 For historical model fitting, follow the [data acquisition and screening instructions](02_data_audit/README.md) and [calibration instructions](03_race_simulator/README.md).
 
 ## Held-out results
@@ -109,3 +116,5 @@ Across 128 simulated safety-car races, the age-only Q learner saved 2.98 seconds
 An isolated reconstruction from the 15 cached historical snapshots reproduced all 34 original generated reference artifacts byte for byte, including the nine policy tables. The offline evaluation reproduced the four simulated comparison tables. Five automated regression tests passed, covering race legality, future-phase visibility, masked TD updates and terminal handling, disjoint scenario seeds, and incomplete or duplicated evaluation records.
 
 The review also added 72,000 validation-only exploration episodes, comparisons with the initialized policy, paired caution-removal experiments and an analysis of historical tire-age coverage. The [training results](05_rl_training/README.md) and [held-out evaluation](06_experiments/README.md) document these additions and their limitations.
+
+The follow-up study adds seven tests and a frozen replay of 6,144 race records. A [separate validation study](06_experiments/learning_study/README.md#how-sensitive-was-double-dqn) compares four Double DQN settings at two training budgets. All four trailed the fixed schedule on average.
