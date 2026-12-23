@@ -20,10 +20,11 @@ def features(key):
 
 
 class Policy:
+    outputs = 4
     width = 14
 
     def __init__(self, weights):
-        shapes = [(64, self.width), (64,), (64, 64), (64,), (4, 64), (4,)]
+        shapes = [(64, self.width), (64,), (64, 64), (64,), (self.outputs, 64), (self.outputs,)]
         if [w.shape for w in weights] != shapes or any(
             not np.isfinite(w).all() for w in weights
         ):
@@ -67,12 +68,16 @@ class Learner(Policy):
         torch.manual_seed(seed)
         self.online = nn.Sequential(nn.Linear(self.width, 64), nn.ReLU(),
                                     nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, 4))
+        self.online = self.configure(self.online)
         super().__init__([p.detach().numpy() for p in self.online.parameters()])
         self.target = deepcopy(self.online).requires_grad_(False)
         self.optimizer = torch.optim.Adam(self.online.parameters(), lr=learning_rate)
         self.replay = np.empty((65536, 2 * self.width + 6), dtype=np.float32)
         self.rng = np.random.default_rng(seed + 1000)
         self.steps = self.updates = 0
+
+    def configure(self, model):
+        return model
 
     def update(self):
         import torch

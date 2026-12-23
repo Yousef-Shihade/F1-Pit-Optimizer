@@ -6,8 +6,8 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from evaluate import OUTPUT, QAgent, RaceEnv, RaceModel, scenario_cohort
-from analyze import validate_pairs
+from evaluate import QAgent, RaceEnv, RaceModel, scenario_cohort
+from analyze import LABELS, validate_pairs
 from q_learning import Encoder
 from race_env import make_scenario
 
@@ -63,7 +63,22 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(len(set.union(*sets)), 3 * 384)
 
     def test_incomplete_pair_rejected(self):
-        frame = pd.read_csv(OUTPUT / "races.csv", dtype={"actions": str})
+        # Exercise the protocol without depending on local evaluation outputs.
+        cases = scenario_cohort(RaceModel.load(), "test", 128)
+        rows = []
+        for case in cases:
+            conditions = ["nominal"]
+            if case.family == "safety_car":
+                conditions.extend(["SC -8 s", "SC +8 s", "Soft +50%"])
+            for condition, strategy in product(conditions, ("fixed", *LABELS)):
+                seeds = (17, 29, 43) if strategy.startswith("q_") else (0,)
+                rows.extend((condition, case.family, case.seed, strategy, seed)
+                            for seed in seeds)
+        frame = pd.DataFrame(rows, columns=["condition", "family", "scenario",
+                                           "strategy", "seed"])
+        frame["actions"] = "0" * 27 + "1" + "0" * 34
+        frame["seconds"] = 6200.0
+        self.assertEqual(len(frame), 9216)
         validate_pairs(frame)
         with self.assertRaises(ValueError):
             validate_pairs(frame.iloc[1:])

@@ -1,0 +1,9 @@
+{
+  "extend": true,
+  "extended": true,
+  "selected": {
+    "standard": 48000,
+    "dueling": 24000
+  },
+  "validation_sha256": "cac4fb24643dec15ad5d1831a51483d06adfe3af2baedac659cc22ce34bff083"
+}

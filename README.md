@@ -2,13 +2,23 @@
 
 This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
 
-## Key findings
+## What does the agent save?
 
-[Pace-aware Double DQN](06_experiments/learning_study/README.md#pace-aware-double-dqn) saved 10.12 seconds against fixed on safety-car races but lost 7.83 seconds under predictable wear. The equal-family advantage over fixed remains uncertain.
+A driver starts on medium tires. At the beginning of each lap, the strategy decides whether to stay out or change tires at lap end. The fixed plan switches to soft tires after lap 28. The learned strategy sees tire inventory, track phase and recent pace, while future cautions and actual degradation remain hidden.
 
-[Independent training replication](06_experiments/learning_study/README.md#independent-training-replication) found no reliable gain beyond initialization across 12 new agents and 2,048 safety-car races. Estimated savings were -0.03 seconds per race (95% interval from -0.29 to +0.24). Earlier comparisons below use the original three agents.
+In the [training-duration experiment](06_experiments/learning_study/README.md#extended-training), pace-aware Dueling Double DQN trained for 24,000 episodes saved **4.42 seconds per simulated race** against the fixed plan (95% interval 3.90 to 4.92). The test used six training seeds and 1,024 fresh races per family. Positive values mean a faster finish. The equal mix weights each family by one third.
 
-**What did learning add?** Across 128 held-out safety-car scenarios, the age-only Q learner saved 2.98 seconds per race against the fixed plan. Its model-informed starting policy already saved 2.39 seconds. The additional 0.59 seconds from training has a paired 95% interval of −0.38 to +1.63 seconds. The rolling pace planner was fastest in that scenario family. [Test results and controlled comparisons](06_experiments/README.md)
+| Seconds saved against fixed | Predictable wear | Fast wear | Safety car | Equal mix |
+|---|---:|---:|---:|---:|
+| Rolling pace planner | -1.61 | +0.18 | +12.64 | +3.73 |
+| Standard Double DQN, 48k | -3.07 | +1.83 | +13.62 | +4.13 |
+| Dueling Double DQN, 24k | -2.74 | +2.73 | +13.26 | +4.42 |
+
+![Validation pit timing and independent test estimates](06_experiments/learning_study/budget_decisions.png)
+
+The primary estimate for extending dueling training from 6k to 24k was +0.77 seconds (95% interval -0.28 to +1.84), leaving the incremental gain uncertain. The secondary comparison with rolling pace favored dueling by 0.68 seconds (0.24 to 1.12). The simulator models a single car. These results depend on the calibrated tire model and mix of conditions.
+
+A [separate history experiment](06_experiments/learning_study/README.md#longer-pace-history) reduced the predictable-wear loss by 57% but cost 1.43 seconds in fast wear relative to its matched control. The three-lap model remains the reference. Compare strategies within each study because the test races differ.
 
 ## Architecture
 
@@ -34,7 +44,7 @@ During training, learners update after each transition or replay batch. During e
 
 Use Python 3.12. The [root requirements](requirements.txt) include PyTorch for neural training and tests. For a full installation, run `python -m pip install -r requirements.txt` inside an activated virtual environment. The [learning study](06_experiments/learning_study/README.md#reproduce) also documents a CPU-only PyTorch installation.
 
-## Run the frozen policies
+## Run the original frozen policies
 
 From the repository root in an isolated Python 3.12 environment, the following commands reproduce the simulated comparisons using the saved model and policy tables. This path needs no historical downloads or retraining.
 
@@ -49,6 +59,18 @@ $python = ".\06_experiments\.venv\Scripts\python.exe"
 & $python 06_experiments/test_integrity.py
 & $python 06_experiments/learning_study/compare.py --verify-frozen
 ```
+
+## Reproduce the headline results
+
+From the root, use the same lightweight environment to regenerate the tables and plots from saved race records. Run in a separate copy to keep the reference files unchanged.
+
+```powershell
+& $python -B 06_experiments/learning_study/budget_analysis.py
+& $python -B 06_experiments/learning_study/history_eval.py analyze
+& $python -B 06_experiments/learning_study/history_plots.py
+```
+
+For full replay or training, see the [budget guide](06_experiments/learning_study/budget_reproduction.md) and [study index](06_experiments/learning_study/README.md). The scripts above summarize stored outcomes. The guides also show how to generate the trajectories from the networks.
 
 ### Reading guide
 
@@ -78,7 +100,7 @@ The [race split manifest](02_data_audit/race_split.json) fixes Singapore 2023 fo
 
 The robust lap-pace model fitted on 2023 has an MAE of 0.661 seconds. Independent 2024 later-lap validation reaches 0.755 seconds MAE after a causal driver-specific pace offset, compared with 1.088 seconds for an early-lap median benchmark. Phase-specific pit penalties and their uncertainty are estimated from historical timing. The [simulation documentation](03_race_simulator/README.md) contains methodology, validation figures, parameter artifacts, the action interface, and reproducible checks.
 
-## Strategy benchmark results
+## Original planner validation
 
 Dynamic programming agrees with exhaustive search over 450 legal six-lap schedules and reproduces the optimal predicted time in a deterministic 62-lap race. The training-derived fixed strategy pits at the end of lap 28 for soft tires. Three reference policies are evaluated on 192 paired, independently seeded synthetic validation races.
 
@@ -92,7 +114,7 @@ Positive savings indicate lower mean race time relative to the fixed schedule. I
 
 ![Paired validation savings against the fixed pit schedule](04_baselines/figures/baseline_comparison.png)
 
-## Reinforcement learning results
+## Original tabular validation
 
 A cold-start tabular Q-learning agent reproduces the exact deterministic six-lap optimum (724.605842 seconds). For the full race, two model-initialized Q-learning variants use masked epsilon-greedy training and policy-invariant reward shaping. A 16-trial hyperparameter grid selects a shared learning rate of 0.05 and three-lap age bins. Each variant is then trained for 6,000 episodes under three independent seeds, yielding 36,000 full simulated training races following the 48,000 tuning episodes. The age-plus-pace comparison investigates the effect of additional completed-lap pace information.
 
@@ -131,7 +153,7 @@ For the additional tabular controls and neural experiments, follow the [follow-u
 
 For historical model fitting, follow the [data acquisition and screening instructions](02_data_audit/README.md) and [calibration instructions](03_race_simulator/README.md).
 
-## Held-out results
+## Original tabular test results
 
 Across 128 simulated safety-car races, the age-only Q learner saved 2.98 seconds on average against the fixed schedule (95% paired interval [0.47, 5.48]). The rolling pace planner saved 12.33 seconds [8.98, 15.72]. Increasing simulated safety-car pit losses by eight seconds reversed the Q learner's advantage. The 2025 historical replay produced a mean absolute error of 58.06 seconds across nine complete races after early pace adjustment. See the [test protocol, reproduction commands and limitations](06_experiments/README.md).
 
@@ -139,11 +161,14 @@ Across 128 simulated safety-car races, the age-only Q learner saved 2.98 seconds
 
 ## Technical verification
 
-An isolated reconstruction from the 15 cached historical snapshots reproduced all 34 original generated reference artifacts byte for byte, including the nine policy tables. The offline evaluation reproduced the four simulated comparison tables. Five automated regression tests passed, covering race legality, future-phase visibility, masked TD updates and terminal handling, disjoint scenario seeds, and incomplete or duplicated evaluation records.
+With the full dependencies installed, run the offline checks from the repository root.
 
-The review also added 72,000 validation-only exploration episodes, comparisons with the initialized policy, paired caution-removal experiments and an analysis of historical tire-age coverage. The [training results](05_rl_training/README.md) and [held-out evaluation](06_experiments/README.md) document these additions and their limitations.
+```powershell
+& $python -m pip install -r requirements.txt
+& $python -B verify_project.py
+```
 
-The follow-up study adds seven tests and a frozen replay of 6,144 race records. A [separate validation study](06_experiments/learning_study/README.md#how-sensitive-was-double-dqn) compares four Double DQN settings at two training budgets. All four trailed the fixed schedule on average.
+The verifier checks the calibrated model, policy manifests and budget selection input, then runs both test suites. Tests include legal decisions, hidden future events, masked targets, matched scenarios, checkpoint continuation and independent reconstruction of elapsed times from saved pit actions.
 
 ## License
 

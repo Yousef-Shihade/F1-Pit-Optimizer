@@ -1,8 +1,8 @@
 # Held-out strategy evaluation
 
-[Pace-aware Double DQN](learning_study/README.md#pace-aware-double-dqn) saved 10.12 seconds against fixed on safety-car races but lost 7.83 seconds under predictable wear. The equal-family advantage over fixed remains uncertain.
+Start with the [study index](learning_study/README.md) for the neural comparisons and replication experiments. This page documents the original tabular test and historical replay.
 
-[Independent training replication](learning_study/README.md#independent-training-replication) found no reliable gain beyond initialization across 12 new agents and 2,048 safety-car races. Estimated savings were -0.03 seconds per race (95% interval from -0.29 to +0.24). Earlier comparisons below use the original three agents.
+## Original tabular study
 
 The rolling pace planner achieved the largest mean savings in simulated safety-car races. The age-only Q learner closely matched the rolling age planner. Under predictable wear the fixed plan was fastest on average.
 

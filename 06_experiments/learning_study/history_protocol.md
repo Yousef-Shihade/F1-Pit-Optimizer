@@ -1,0 +1,5 @@
+# Pace history extension
+
+Written before training. Primary outcome is paired seconds saved under predictable wear relative to the frozen 24k dueling network. Add the last nine eligible residuals' mean, recent vs earlier mean difference, population standard deviation and fraction of history filled. Keep the existing three-lap observation. Only completed green non-pit laps from the current stint are eligible. No hidden wear, family label, future data or target pit lap.
+
+Use the same six seeds 2101-2106, initial action values, training scenarios and 24,000 episodes as the budget study. Extra input weights start at zero. Evaluate the sole final checkpoint on untouched test replicates 910000-911023 per family against the frozen controls, fixed and rolling pace. No checkpoint or feature selection. Use the previous crossed bootstrap with 10,000 draws. Recommend switching only if the primary 95% lower endpoint is positive, the equal-weight point estimate improves and neither other family loses more than one second on average relative to the control. Secondary outcomes are descriptive. No further tuning on these cases.

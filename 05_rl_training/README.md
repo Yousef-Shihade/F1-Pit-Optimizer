@@ -1,8 +1,6 @@
 # Reinforcement learning policies
 
-[Pace-aware Double DQN](../06_experiments/learning_study/README.md#pace-aware-double-dqn) saved 10.12 seconds against fixed on safety-car races but lost 7.83 seconds under predictable wear. The equal-family advantage over fixed remains uncertain.
-
-[Independent training replication](../06_experiments/learning_study/README.md#independent-training-replication) found no reliable gain beyond initialization across 12 new agents and 2,048 safety-car races. Estimated savings were -0.03 seconds per race (95% interval from -0.29 to +0.24). Earlier comparisons below use the original three agents.
+This stage covers the original tabular experiments. The [neural studies](../06_experiments/learning_study/README.md) include Double DQN, dueling networks, training duration and pace history.
 
 This module trains two tabular Q-learning policies for the calibrated 62-lap Singapore race. The experiment isolates the contribution of recent pace information while holding the simulator, training cases, legal-action constraints, initialization, learning procedure, and validation protocol constant.
 
