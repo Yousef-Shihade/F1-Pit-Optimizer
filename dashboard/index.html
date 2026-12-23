@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitwall • Singapore GP</title>
+<link rel="stylesheet" href="style.css">
+<header><div><b><i>///</i> PITWALL</b><span>F1 PIT OPTIMIZER</span><small>● &nbsp; SIMULATED DATA</small></div></header>
+<main>
+<div class="title"><div><label>STRATEGY LAB &nbsp; / &nbsp; 01</label><h1>Singapore GP</h1>Marina Bay &nbsp; · &nbsp; 62 laps &nbsp; · &nbsp; Dry</div>
+<div class="controls">
+<label>SCENARIO<select id="family"><option value="safety_car">Safety car</option><option value="fast_wear">Fast wear</option><option value="predictable_wear">Predictable wear</option></select></label>
+<label>RACE / 1024<input type="number" id="race" min="1" max="1024" value="3"></label>
+<label>TRAINING SEED<select id="seed"></select></label>
+</div></div>
+<section class="dark">
+<div class="bar"><h2>Tyre strategy</h2><div id="legend"></div></div>
+<div class="grid head"><span>STRATEGY</span><div class="axis"><span>1</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>62</span></div><span>FINISH TIME</span></div>
+<div id="lines"></div>
+<div class="player"><button id="play">▶ Play</button><strong id="lap"></strong><input type="range" min="1" max="62" value="28" id="slider" aria-label="Lap"><button id="next">Next pit ↦</button></div>
+<div id="event" aria-live="polite"></div>
+</section>
+<div class="bottom">
+<section><label id="case"></label><h2>Race result</h2><div id="results"></div></section>
+<section><label>TRAINING DURATION STUDY</label><h2>Average seconds saved</h2><select id="scope" aria-label="Study scope"><option value="balanced">Equal mix · 3,072 races</option><option value="current">Selected scenario · 1,024 races</option></select><div id="means"></div><p>Across six training seeds. Brackets show 95% intervals.</p></section>
+</div>
+<footer>All gains are relative to the fixed plan. Positive values mean a faster finish. Playback follows recorded decisions, one lap per step. Stops take effect on the next lap.</footer>
+</main><script src="data.js"></script><script src="app.js"></script></html>
