@@ -7,9 +7,45 @@
 <div class="title"><div><label>STRATEGY LAB &nbsp; / &nbsp; 01</label><h1>Singapore GP</h1>Marina Bay &nbsp; · &nbsp; 62 laps &nbsp; · &nbsp; Dry</div>
 <div class="controls">
 <label>SCENARIO<select id="family"><option value="safety_car">Safety car</option><option value="fast_wear">Fast wear</option><option value="predictable_wear">Predictable wear</option></select></label>
-<label>RACE / 1024<input type="number" id="race" min="1" max="1024" value="3"></label>
+<label id="driver">STRATEGY<select id="kind"><option value="dueling">Dueling DDQN · 24k</option><option value="standard">Double DQN · 48k</option><option value="fixed">Fixed plan</option></select></label><label id="raceLabel" hidden>RACE / 1024<input type="number" id="race" min="1" max="1024" value="3"></label>
 <label>TRAINING SEED<select id="seed"></select></label>
 </div></div>
+<div class="tabs"><button id="showLive" aria-pressed="true">Live simulation</button><button id="showReplay" aria-pressed="false">Study replay</button></div>
+<div id="live">
+<section class="dark">
+<div class="bar"><h2>Marina Bay <small> / CIRCUIT</small></h2><strong id="flag">● READY</strong></div>
+<div class="player"><button id="start">▶ Start race</button><button id="reset">New race</button>
+<label>Speed <select id="speed"><option>1</option><option>10</option><option selected>30</option><option>60</option><option>120</option></select> ×</label>
+<span id="runId"></span></div>
+<div id="notice" role="status"></div>
+<div class="garage">
+<div class="map">
+<svg viewBox="0 0 800 530" role="img" aria-label="Singapore street circuit and simulated car">
+<defs>
+<pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#203237"/></pattern>
+<pattern id="checks" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="white"/><path d="M0 0h4v4H0zM4 4h4v4H4z"/></pattern>
+</defs>
+<rect width="800" height="530" fill="url(#mesh)"/>
+<g stroke-linejoin="round" fill="none"><path class="course" stroke="#587075" stroke-width="21"/><path class="course" stroke="#24373d" stroke-width="17"/><path class="course" stroke="#789398" stroke-width="1.6" stroke-dasharray="6 6"/></g>
+<g id="finish"><rect x="-5" y="-15" width="10" height="30" fill="url(#checks)"/></g>
+<g id="car"><circle r="23" fill="#60ffbc" opacity=".2"/><g fill="#070c10" stroke="#c5dade" stroke-width=".8"><rect x="-14" y="-10" width="9" height="20" rx="2"/><rect x="6" y="-9" width="7" height="18" rx="2"/></g><path fill="#69ffbd" stroke="#0f241c" d="M-17 -10h4v6l8 -3H3L8 -3H15V-8H18V8H15V3H8L3 7H-5L-13 4V10H-17Z"/><ellipse rx="4" ry="3" fill="#121c24"/></g>
+</svg>
+<div class="mapcaption">OpenF1 · 2023 track trace &nbsp; / &nbsp; Estimated position</div>
+</div>
+<aside>
+<label>RACE CLOCK</label><div id="elapsed">00:00:00.000</div>
+<progress max="62" value="0" id="distance"></progress>
+<div class="row">Lap <strong id="liveLap">1 / 62</strong></div>
+<div class="row">Compound <strong id="compound">Medium</strong></div>
+<div class="row">Tyre age at start <strong id="age">0 laps</strong></div>
+<div class="row">Last lap incl. pit <strong id="last">—</strong></div>
+<div class="row">Pit stops <strong id="count">0</strong></div>
+<div id="decision">Ready to race</div>
+</aside></div>
+</section>
+<section id="log"><div class="bar"><h2>Lap history</h2><span>Latest first</span></div><div class="scroll"><table><thead><tr><th>Lap</th><th>Flag</th><th>Tyre</th><th>Decision</th><th>Running</th><th>Pit loss</th><th>Total</th></tr></thead><tbody id="laps"></tbody></table></div></section>
+</div>
+<div id="replay" hidden>
 <section class="dark">
 <div class="bar"><h2>Tyre strategy</h2><div id="legend"></div></div>
 <div class="grid head"><span>STRATEGY</span><div class="axis"><span>1</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>62</span></div><span>FINISH TIME</span></div>
@@ -22,4 +58,4 @@
 <section><label>TRAINING DURATION STUDY</label><h2>Average seconds saved</h2><select id="scope" aria-label="Study scope"><option value="balanced">Equal mix · 3,072 races</option><option value="current">Selected scenario · 1,024 races</option></select><div id="means"></div><p>Across six training seeds. Brackets show 95% intervals.</p></section>
 </div>
 <footer>All gains are relative to the fixed plan. Positive values mean a faster finish. Playback follows recorded decisions, one lap per step. Stops take effect on the next lap.</footer>
-</main><script src="data.js"></script><script src="app.js"></script></html>
+</div></main><script src="data.js"></script><script src="app.js"></script><script src="circuit.js"></script><script src="live.js"></script></html>
