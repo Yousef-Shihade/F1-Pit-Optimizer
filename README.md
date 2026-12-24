@@ -1,5 +1,11 @@
 # Adaptive Formula 1 Pit Strategy
 
+**Final project for Introduction to Reinforcement Learning**
+
+University of Haifa · Department of Information Systems · Academic Year 2025–2026
+
+**Project team** · Yousef Shihade · Juna Khateeb · Andre Sabbsh
+
 This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
 
 ## What does the agent save?
