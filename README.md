@@ -4,7 +4,7 @@
 
 University of Haifa · Department of Information Systems · Academic Year 2026–2027
 
-**Project team** · Yousef Shihade · Juna Khateeb · Andre Sabbsh
+**Project team** · Yousef Shihade · Juna Khateeb · Andre Sabbah
 
 This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
 
