@@ -2,7 +2,7 @@
 
 **Final project for Introduction to Reinforcement Learning**
 
-University of Haifa · Department of Information Systems · Academic Year 2025–2026
+University of Haifa · Department of Information Systems · Academic Year 2026–2027
 
 **Project team** · Yousef Shihade · Juna Khateeb · Andre Sabbsh
 
