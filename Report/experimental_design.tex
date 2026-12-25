@@ -1,0 +1,23 @@
+\section{Experimental Design}
+\subsection{Scenarios and checkpoint selection}
+We trained both networks with six matched seeds (2101--2106), cycling through three conditions. Each pair encountered the same training scenarios. Separate random seed ranges kept training, validation and test races disjoint.
+
+\begin{table}[!ht]
+\caption{Race conditions in the training-duration study. Each row contributes 128 validation races and 1,024 test races. Lap and pit noise apply throughout.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Condition & Scenario generation\\\midrule
+Predictable wear & Fitted wear slopes and green flags throughout.\\
+Fast wear & Add 0.75 to 1.75 times the fitted wear-noise scale to each slope, drawing uniformly per compound. No cautions.\\
+Safety car & Draw Gaussian wear deviations. A safety car starts between laps 12 and 51 and lasts two to four laps. A separate virtual safety car occurs with probability 0.5.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+We evaluated each run at 6,000, 12,000 and 24,000 episodes. Our rule allowed both networks to continue to 48,000 if either gained at least 0.25 seconds on average from 12,000 to 24,000 and improved in at least four runs. Dueling Double DQN met this threshold. Before testing, we selected each network's highest mean validation saving, preferring shorter training in a tie.
+
+\subsection{Paired evaluation}
+Savings equal reference time minus policy time on the same race. We weighted the three conditions equally across 3,072 distinct test races. The primary comparison paired the selected dueling checkpoint with the same run at 6,000 episodes. Other comparisons were descriptive.
+
+For each of 10,000 bootstrap draws we resampled paired training seeds and independently resampled races within each condition. We preserved strategy pairings and used the 2.5th and 97.5th percentiles for 95\% intervals.
+
+\textbf{Separate history study.} We trained a matched 24,000-episode dueling policy with four extra inputs. These summarize the mean, trend, dispersion and sample count of up to nine eligible lap residuals. On fresh test races, the primary comparison was against the original three-lap policy under predictable wear.

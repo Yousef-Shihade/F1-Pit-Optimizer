@@ -1,0 +1,4 @@
+\section{Conclusion and Future Work}
+Across 3,072 simulated Singapore races, weighted equally by condition, Dueling Double DQN saved 4.42 seconds per race against the fixed plan and 0.68 seconds against the rolling planner. Under predictable wear it lost 2.74 seconds to the fixed plan and 1.12 seconds to the planner. Under fast wear it beat the planner by 2.55 seconds on average. The practical value of learning therefore depends on which conditions occur and how often the alternative strategy can adapt.
+
+A follow-up experiment could replay each wear and noise sequence twice, once with a safety car and once without. Comparing the same policies across these pairs would separate the effect of a caution from differences in tire wear. Repeating the test with traffic would reveal whether a cheaper stop still pays off when the driver rejoins behind slower cars.

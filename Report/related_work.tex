@@ -1,0 +1,23 @@
+\section{Literature Review}
+
+\subsection{Planning a pit stop under uncertainty}
+Carrasco Heine and Thraves \cite{heine} use dynamic programming to choose stop laps and tire compounds. Their stochastic extension accounts for disruptions such as yellow flags and rain. The Bellman recursion \cite{bellman} gives a useful benchmark for our study. It combines the immediate cost of each choice with the best projected cost from the next state. The quality of the decision therefore depends on the forecast supplied to the planner.
+
+Race simulation makes it possible to compare alternative decisions under the same external conditions. Heilmeier et al.\ \cite{monte} model several sources of variability, including safety cars, lap times and pit durations. We focus on one car in dry conditions at Singapore. This restriction lets us compare strategies under matched disruptions, but it excludes the risk of rejoining in traffic. Fieni et al.\ \cite{bench} benchmark learned strategies against an optimization model that also allocates energy. Their multi-agent work \cite{multi} studies how opponents change strategy. A strategy that minimizes our car's elapsed time can still sacrifice track position when competitors react.
+
+\subsection{Learning from partial observations}
+Thomas et al.\ \cite{thomas} study reinforcement learning for pit decisions in simulated Formula~1 races and explain the resulting tactical choices. Our question concerns the source of the time saving. We measure elapsed time for one car and compare policies with access to the same current track phase and tire information.
+
+Even with the current track phase visible, tire wear remains partially observed \cite{pomdp}. Two sets of the same age and compound can lose pace at different rates. We summarize the gap between observed and expected lap times over up to three eligible laps on the current set. This gives the agent evidence about wear without revealing the simulator's hidden wear parameter. The summary can still confuse random lap variation with persistent degradation.
+
+\subsection{Why use action values?}
+Only four actions are available, and legality changes with the tire inventory. Estimating the value of each action lets us compare the legal alternatives directly. Tabular Q-learning \cite{q,sutton} gives us an interpretable baseline. As we add pace history, similar observations can fall into different table entries and receive few updates.
+
+A deep Q-network (DQN) shares parameters across observations. It draws on stored transitions and a separate target network during training \cite{dqn}. In a pit decision, an unusually favorable time estimate can make one compound appear best by chance. Double DQN separates action selection from target evaluation to reduce this upward bias in estimated returns \cite{double}.
+
+The dueling architecture separates a shared state value from action-specific advantages \cite{duel}. For example, a safety car slows the entire field, while the reduction in pit loss matters only to a driver who stops. This gives the network a reason to represent both the common situation and the difference between actions. Our implementation adds the two outputs directly. Unlike the mean-centered combination evaluated by Wang et al., this sum does not uniquely determine either component. We therefore interpret the combined action values.
+
+\subsection{Evidence for a performance difference}
+A common environment interface \cite{gym} lets each policy face the same decision rules. Fair evaluation also requires accounting for variation across training runs \cite{eval,stats}. We select training duration on validation scenarios and compare policies on fresh, paired test races. Reporting results separately for predictable wear, fast wear and safety car scenarios reveals when an average advantage depends on the chosen mixture of races. Equal weighting gives each condition the same influence on the comparison, regardless of its frequency in a real season.
+
+The distinction between learning and adaptation matters for interpreting the results. A policy can beat a fixed schedule simply by reacting to a cheaper stop under caution. The rolling planner can do this too. We therefore examine when the network and the planner choose different stop laps and whether those differences coincide with shorter races.

@@ -1,4 +1,4 @@
-# Adaptive Formula 1 Pit Strategy
+# F1 Pit Optimizer
 
 **Final project for Introduction to Reinforcement Learning**
 
@@ -6,7 +6,7 @@ University of Haifa 路 Department of Information Systems 路 Academic Year 2026鈥
 
 **Project team** 路 Yousef Shihade 路 Jwan Khateeb 路 Andre Sabbah
 
-[View the project presentation (PDF)](Presentation/F1_Pit_Optimizer_Final.pdf)
+[Read the final report (PDF)](Report/Report.pdf) ? [View the presentation (PDF)](Presentation/F1_Pit_Optimizer_Final.pdf)
 
 This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
 
@@ -80,12 +80,13 @@ From the root, use the same lightweight environment to regenerate the tables and
 
 For full replay or training, see the [budget guide](06_experiments/learning_study/budget_reproduction.md) and [study index](06_experiments/learning_study/README.md). The scripts above summarize stored outcomes. The guides also show how to generate the trajectories from the networks.
 
-### Reading guide
+## Reading guide
 
 - Start with the problem specification to understand what information the agent receives and how lap-end pit decisions affect race time.
 - Read the simulator and baseline sections to understand how the historical data becomes a race model and how dynamic programming generates a reference policy.
 - Read the training section for the learning algorithm, hyperparameter experiments and checkpoint selection.
-- Finish with the held-out evaluation, including the comparison with the untrained initialized policy, to understand the measured contribution of Q-learning.
+- Compare [tabular policies and their initialization](06_experiments/README.md) to measure the contribution of Q-learning.
+- See the [neural experiments](06_experiments/learning_study/README.md) for Double DQN, training duration and longer pace history. The [report guide](Report/README.md) links the published results to their supporting data.
 
 All stages contain their methodology, outputs and limitations. The artifacts and figures preserve the completed experiments. Raw OpenF1 snapshots and the original study's detailed race records are local data under ignored output directories.
 
@@ -99,10 +100,11 @@ All stages contain their methodology, outputs and limitations. The artifacts and
 | 4. Implement baselines | [Pit strategy benchmarks](04_baselines/README.md) | Exact DP verification, fixed schedule, and rolling age and pace planners evaluated on paired validation scenarios |
 | 5. Train the RL agent | [Reinforcement learning policies](05_rl_training/README.md) | Verified tabular Q-learning, six runs with three matched seeds, selected policies, and paired validation |
 | 6. Evaluate the strategies | [Held-out evaluation](06_experiments/README.md) | Paired test comparisons, stress tests and Singapore 2025 replay |
+| 7. Final report | [Report and source files](Report/README.md) | [19-page report](Report/Report.pdf), references and build instructions |
 
 ## Data acquisition
 
-The [race split manifest](02_data_audit/race_split.json) fixes Singapore 2023 for model fitting, 2024 for validation, and 2025 for final evaluation. The circuit comparison checked training compound coverage, dry-compound and rainfall evidence, and time-stamped safety-car evidence.
+The [race split manifest](02_data_audit/race_split.json) fixes Singapore 2023 for model fitting, 2024 for validation, and 2025 for historical replay. We evaluated alternative pit strategies on separate simulated races. The circuit comparison checked training compound coverage, dry-compound and rainfall evidence, and time-stamped safety-car evidence.
 
 ## Simulator results
 

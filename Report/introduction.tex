@@ -1,0 +1,15 @@
+\section{Introduction}
+\vspace{0.6\baselineskip}
+\noindent On lap 28 of a simulated Singapore Grand Prix, a driver on medium tires faces a choice. The planned stop would put the car on fresh soft tires for the remaining 34 laps. Staying out means losing pace as the current set wears, but could make the stop cheaper if a safety car slows the field. In this race, a safety car appears on lap 31. The driver must decide on lap 28 without knowing that it will arrive.
+
+The same decision can have a different outcome in another race. If the tires degrade faster than expected, the time lost by waiting may exceed the saving from a cheaper stop. An early stop also carries a risk. The replacement tires must cover a longer distance and may require another change before the finish. A useful strategy must weigh the immediate cost of a stop against its consequences over the remaining laps.
+
+\subsection{Scope and approach}
+We study a single car over 62 dry laps in Singapore. The objective is to minimize elapsed race time. Finishing position, traffic and competitors' responses lie outside the model. We use historical timing data from OpenF1 \cite{openf1} to calibrate a simulator that lets us compare different pit decisions under the same race conditions.
+
+We evaluate tabular Q-learning and neural action-value methods. To assess whether recent pace helps the agent detect unexpected wear, we compare policies with different access to lap history. We measure seconds saved per race and report results separately for predictable wear, fast wear and safety car scenarios.
+
+\subsection{Research question}
+A fixed schedule provides a benchmark for the value of adapting during a race. A second benchmark, a dynamic programming planner, already revises its decisions each lap using current conditions and recent pace. Comparing against both addresses our central question.
+
+\textbf{How much race time can a learned pit strategy save relative to a fixed schedule and an adaptive planner, and under which conditions does it lose time?}

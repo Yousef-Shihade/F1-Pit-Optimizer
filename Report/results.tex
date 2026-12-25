@@ -1,0 +1,70 @@
+\section{Results}
+\subsection{Historical validation of lap times}
+The 2023 model averaged 1.63 seconds of absolute error over 1,109 clean laps in 2024. We used each driver's first five clean laps to estimate an offset. On the remaining 1,009 laps, mean absolute error was 1.65 seconds without adjustment, 1.09 using the early median and 0.76 with the offset. In the 2025 replay, the adjusted model overestimated all nine complete race times by an average of 58.06 seconds.
+
+\subsection{Training duration and checkpoint selection}
+Across 384 validation races, Dueling Double DQN gained 1.25 seconds per race between 12,000 and 24,000 episodes. Five of six training runs improved. Standard Double DQN gained 0.62 seconds over the same interval, with three runs improving. The dueling result triggered the extension to 48,000 episodes for both networks.
+
+\exhibit{\study/budget_curves.png}{Validation savings relative to the fixed plan. Thin lines track individual seeds and bold lines show their means. The vertical scales differ across panels.}{training}
+
+\begin{table}[!ht]
+\caption{Mean seconds saved per validation race, weighting each condition equally. Bold entries mark the checkpoints selected before testing.}
+\label{tab:checkpoints}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Training episodes & 6,000 & 12,000 & 24,000 & 48,000\\\midrule
+Double DQN & 2.85 & 3.82 & 4.44 & \textbf{4.58}\\
+Dueling Double DQN & 3.55 & 3.36 & \textbf{4.61} & 4.46\\\bottomrule
+\end{tabular}
+\end{table}
+
+Only Double DQN improved between 24,000 and 48,000 episodes (Table~\ref{tab:checkpoints}).
+\clearpage
+\subsection{Performance on unseen simulated races}
+\textbf{Primary comparison.} Extending Dueling Double DQN training from 6,000 to 24,000 episodes saved 0.77 seconds per race on average. The paired 95\% interval ranged from $-0.28$ to $1.84$ seconds and included zero. Four of six paired runs improved. Across individual seeds the change ranged from a loss of 1.02 seconds to a saving of 2.75 seconds.
+
+\begin{table}[!ht]
+\caption{Mean seconds saved against the fixed plan on 1,024 new races per condition. Negative values indicate slower finishes. Each condition contributes one third of the overall mean.}
+\label{tab:race-results}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Strategy & Predictable & Fast wear & Safety car & Mean\\\midrule
+Rolling planner & $-1.61$ & 0.18 & 12.64 & 3.73\\
+Double DQN & $-3.07$ & 1.83 & 13.62 & 4.13\\
+Dueling Double DQN & $-2.74$ & 2.73 & 13.26 & 4.42\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Benchmark comparisons.} The fixed schedule recorded the lowest mean time under predictable wear. Dueling Double DQN was fastest under fast wear, and Double DQN was fastest in safety car races. Across 3,072 races and six training seeds, the selected dueling policy beat the fixed plan in 9,600 of 18,432 comparisons (52.08\%), tied in 458 and finished slower in 8,374.
+
+\begin{table}[!ht]
+\caption{Paired savings for Dueling Double DQN at 24,000 episodes. The first row gives the primary comparison. We used 10,000 paired bootstrap draws. Subtracting rounded means in Table~7 can change a difference by 0.01 seconds.}
+\label{tab:paired}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reference & Mean (s) & 95\% interval (s)\\\midrule
+Dueling Double DQN at 6,000 episodes & 0.77 & $[-0.28,1.84]$\\
+Fixed plan & 4.42 & $[3.90,4.92]$\\
+Rolling planner & 0.68 & $[0.24,1.12]$\\
+Double DQN at 48,000 episodes & 0.29 & $[-0.43,0.92]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The lap-31 decision}
+In the opening example (test race 302820000), the fixed plan switched to soft tires after lap 28. Both selected networks with seed 2101 and the rolling planner stayed out until the safety car appeared on lap 31. All three switched to soft tires at lap end and finished in 6,463.81 seconds. The fixed plan took 6,471.66 seconds, a difference of 7.85 seconds.
+\clearpage
+\subsection{How pace information changed pit decisions}
+\textbf{Tabular policies.} On a separate test set of 128 races per condition, we compared two Q-learning policies after 6,000 episodes each. Adding a discrete pace category to the age-based observation cost 0.41 seconds per race under predictable wear and 2.80 seconds under fast wear. It saved 0.64 seconds in safety car races. These differences use the age-only learner as the reference and average over three training seeds.
+
+In safety car races, the age-only policy saved 2.98 seconds against the fixed schedule. Its initial policy already saved 2.39 seconds. The paired gain from training was 0.59 seconds (95\% interval $-0.37$ to $1.63$).
+
+\textbf{Longer history in the dueling network.} We compared the original three-lap input with the same input plus summaries of up to nine eligible laps. Both policies trained for 24,000 episodes. The experiment used six paired seeds and a fresh set of 1,024 races per condition. We used the three-lap policy on these races as the control.
+
+\exhibit{\study/history_effects.png}{Seconds saved by adding longer pace history, relative to the three-lap control and the fixed plan. Horizontal lines show paired 95\% bootstrap intervals.}{history}
+
+Under predictable wear, the mean first stop moved from lap 33.44 to lap 30.77. The longer-history policy saved 1.62 seconds against the control (95\% interval 0.89 to 2.21). Five of six seeds improved. Its deficit relative to the fixed plan fell from 2.87 to 1.24 seconds, a 57\% reduction using unrounded means.
+
+Under fast wear, the longer-history policy lost 1.43 seconds against the control, exceeding the one-second tolerance specified before testing. It saved 1.21 seconds in safety car races. The equal-weight saving was 0.47 seconds (95\% interval $-0.10$ to $1.09$). The three-lap policy remained the reference model.

@@ -1,0 +1,91 @@
+\section{Methodology}
+\subsection{Data and simulator calibration}
+We screened 17,311 driver-laps from 15 OpenF1 races across five circuits in 2023--2025. We required dry races, complete caution records and no race-time red flags. We ranked eligible circuits by 2023 compound coverage and pit observations under caution. Singapore provided data for all three dry compounds and stops under both types of safety car.
+
+For the 2023 pace fit, we excluded opening laps, pit entry and exit laps, and laps overlapping cautions. We required positive sector times that summed to the lap time within 0.1 seconds. The remaining 838 laps comprised 41 on soft, 319 on medium and 478 on hard tires. We estimated green-flag time in seconds for driver $i$ on lap $t$, compound $c$ and tire age $h$ as
+\[
+\widehat L_{i,t}=b+\beta(t-1)+\delta_c+k_c h+u_i.
+\]
+Here $b$ is the fresh-medium baseline, $\delta_c$ the compound offset relative to medium, and $u_i$ a regularized driver effect. We constrained the race trend $\beta\leq0$ and wear slopes $k_c\geq0$. A soft-$L_1$ loss with a one-second scale reduced the influence of unusually slow laps. The estimated losses per lap of tire age were 0.039, 0.053 and 0.026 seconds for soft, medium and hard tires. These slopes describe observed pace under race conditions.
+
+\exhibit{../03_race_simulator/figures/pace_calibration.png}{Fitted pace by compound and prediction checks on Singapore 2024.}{pace}
+
+We checked the frozen model on 2024 laps and separately estimated a driver offset from each driver's first five clean laps for prediction on later laps. Strategy simulations retained the 2023 fit. We reserved 2025 for historical replay.
+\clearpage
+\subsection{Race dynamics and planning}
+We implemented one Gymnasium step per lap \cite{gym}. A race scenario fixes a wear deviation for each compound and a sequence of lap and pit disturbances. We add the deviation to the fitted wear slope, with a floor of zero. A new set resets tire age while the compound's wear deviation persists. We add lap noise to green-flag time, apply the track-phase multiplier and charge the start penalty on lap one.
+
+We estimated each multiplier from the median ratio of observed to predicted green-flag time on full-phase laps without a stop. For pit loss, we matched entry and exit laps around a verified tire change and subtracted the predicted running time for both laps, accounting for the phase. We charge this excess once at lap end.
+
+\begin{table}[!ht]
+\caption{Singapore 2023 estimates. The simulator adds random variation to the median pit loss for the current phase and sets any negative draw to zero.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Phase & Time multiplier & Pit pairs & Median loss (s)\\\midrule
+Green flag & 1.000 & 3 & 31.20\\
+Virtual safety car & 1.384 & 5 & 26.86\\
+Safety car & 1.585 & 15 & 15.32\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Planning benchmarks.} Let $x$ record lap, compound, age, inventory and compounds used. For projected cost $C_t$ and transition $f_t$, we solve the Bellman recursion~\cite{bellman}
+\[
+J_t(x)=\min_{a\in\mathcal A(x)}\{C_t(x,a)+J_{t+1}(f_t(x,a))\}.
+\]
+A legal finish costs zero. The fixed plan uses average costs from training scenarios and switches from medium to soft after lap 28. The rolling planner recomputes the best legal action each lap. It prices a stop using the observed phase and revises expected wear for the current compound using the recent pace residual. The update weights the residual by the uncertainty in wear relative to lap noise. With no pace history, it retains the training mean. Future cautions remain unknown to both planners.
+
+To check the recursion, we compared its predicted minimum with the fastest of all 450 legal schedules in a six-lap race with known caution periods. The two times agreed within $10^{-8}$ seconds.
+\clearpage
+\subsection{Tabular Q-learning}
+We compared two sparse Q-tables \cite{q} to test whether recent pace adds information beyond tire age. Both encode laps left, compound, grouped age, inventory, compound use and track phase. One also groups the pace residual at thresholds of $-0.35$, $0.35$ and $1.0$ seconds, with a separate category for missing history. Both initialize unseen entries from the same planner fitted to 384 training scenarios.
+
+Let $B_t$ be nominal fresh-medium time in the observed phase, including any start penalty, and $\bar B_t$ its expectation under the training model. With $J_t$ from the fixed planning model, we use the shaped reward
+\[
+r'_t=r_t+B_t-\bar B_t+J_t(x_t)-J_{t+1}(x_{t+1}).
+\]
+The cost differences telescope to the same initial cost for every legal finish. The reference terms depend only on the scenario, so shaping preserves the ranking of complete strategies within a race.
+
+For encoded observation $z_t$ and $n$ previous updates of the chosen entry, we apply
+\[
+Q(z_t,a_t)\leftarrow Q(z_t,a_t)+
+\frac{\alpha_0}{\sqrt{1+n/40}}\left[y_t-Q(z_t,a_t)\right].
+\]
+The target $y_t$ adds the largest legal next Q-value to $r'_t$, with no future term at termination. The probability of exploring uniformly among legal actions fell from 0.25 to 0.03 over 4,800 episodes. We screened four settings across two observation variants and two seeds, using 3,000 episodes per trial. We selected a shared initial rate of 0.05 and three-lap age bins for the 6,000-episode runs.
+
+\begin{figure}[!ht]\centering
+\includegraphics[height=.235\textheight]{../05_rl_training/figures/hyperparameter_grid.png}
+\caption{Mean savings against the fixed plan on 192 matched validation races.}
+\label{fig:grid}
+\end{figure}
+\clearpage
+\subsection{Double DQN and the dueling architecture}
+Both deep Q-networks \cite{dqn} receive 16 inputs. We scale laps remaining, the age bin and three inventory counts. Nine indicators encode compound, compound use and track phase. The final inputs are the recent pace residual divided by two and its availability flag.
+
+Two hidden layers of 64 units each use rectified linear activations. Standard Double DQN outputs four action values. The dueling variant \cite{duel} adds a shared scalar to four action-specific outputs, $Q(z,a)=V(z)+A(z,a)$. We copy the standard output weights into the advantage rows and initialize the value row to zero. This gives each matched pair identical action values before training.
+
+\textbf{Training target.} We use $\tilde r_t=(r_t+B_t)/30$ to express performance relative to the same phase-specific reference for every strategy. For a nonterminal transition, the online network selects the action and the target network estimates its value \cite{double}.
+\begin{align*}
+a^*&=\arg\max_{a\in\mathcal A(o_{t+1})}Q_\theta(z_{t+1},a),\\
+y_t&=\tilde r_t+Q_{\bar\theta}(z_{t+1},a^*).
+\end{align*}
+At the finish, $y_t=\tilde r_t$. We minimize smooth $L_1$ loss between the predicted action value and its target.
+
+We screened Adam rates of 0.0003 and 0.001 with target copies every 100 or 250 updates. After 3,000 episodes without pace inputs, a rate of 0.0003 and a 250-update interval gave the smallest mean deficit (10.53 seconds) over three seeds and 192 validation races.
+
+\begin{table}[!ht]
+\caption{Training settings for both pace-aware networks.}\label{tab:network}
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value\\\midrule
+Optimizer & Adam, learning rate 0.0003\\
+Gradient norm limit & 10\\
+Replay capacity & 65,536 transitions\\
+Update schedule & Every 16 steps starting at step 2,048\\
+Replay sample & 128 transitions drawn with replacement\\
+Target weight copy & Every 250 updates\\\bottomrule
+\end{tabular}
+\end{table}
+
+The probability of choosing a random legal action fell linearly from 0.25 to 0.03 over 4,800 episodes and stayed there. Evaluation used greedy legal actions.
