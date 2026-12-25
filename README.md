@@ -6,7 +6,7 @@ University of Haifa 路 Department of Information Systems 路 Academic Year 2026鈥
 
 **Project team** 路 Yousef Shihade 路 Jwan Khateeb 路 Andre Sabbah
 
-[Read the final report (PDF)](Report/Report.pdf) ? [View the presentation (PDF)](Presentation/F1_Pit_Optimizer_Final.pdf)
+[Read the final report (PDF)](Report/Report.pdf)  [View the presentation (PDF)](Presentation/F1_Pit_Optimizer_Final.pdf)
 
 This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
 
