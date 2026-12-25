@@ -86,7 +86,7 @@ For full replay or training, see the [budget guide](06_experiments/learning_stud
 - Read the simulator and baseline sections to understand how the historical data becomes a race model and how dynamic programming generates a reference policy.
 - Read the training section for the learning algorithm, hyperparameter experiments and checkpoint selection.
 - Compare [tabular policies and their initialization](06_experiments/README.md) to measure the contribution of Q-learning.
-- See the [neural experiments](06_experiments/learning_study/README.md) for Double DQN, training duration and longer pace history. The [report guide](Report/README.md) links the published results to their supporting data.
+- See the [neural experiments](06_experiments/learning_study/README.md) for Double DQN, training duration and longer pace history. The [final report](Report/Report.pdf) discusses the results and limitations on pages 13–17.
 
 All stages contain their methodology, outputs and limitations. The artifacts and figures preserve the completed experiments. Raw OpenF1 snapshots and the original study's detailed race records are local data under ignored output directories.
 
@@ -100,7 +100,7 @@ All stages contain their methodology, outputs and limitations. The artifacts and
 | 4. Implement baselines | [Pit strategy benchmarks](04_baselines/README.md) | Exact DP verification, fixed schedule, and rolling age and pace planners evaluated on paired validation scenarios |
 | 5. Train the RL agent | [Reinforcement learning policies](05_rl_training/README.md) | Verified tabular Q-learning, six runs with three matched seeds, selected policies, and paired validation |
 | 6. Evaluate the strategies | [Held-out evaluation](06_experiments/README.md) | Paired test comparisons, stress tests and Singapore 2025 replay |
-| 7. Final report | [Report and source files](Report/README.md) | [19-page report](Report/Report.pdf), references and build instructions |
+| 7. Final report | [Report](Report/) | [19-page final report (PDF)](Report/Report.pdf) |
 
 ## Data acquisition
 
