@@ -6,7 +6,7 @@ Across 3,072 simulated races and six training seeds, Dueling Double DQN saved an
 
 ## Build
 
-Use XeLaTeX, BibTeX and Arial. From this directory, run the following commands with the repository's [university logo](../Logo/Logo.png) and experiment folders in place.
+Use XeLaTeX, BibTeX and Arial. Run these commands from the Report directory with the experiment folders in place. The cover omits the university logo unless a local copy exists at `../Logo/Logo.png`.
 
 ```sh
 xelatex -jobname=Report F1_Pit_Optimizer_Report.tex
