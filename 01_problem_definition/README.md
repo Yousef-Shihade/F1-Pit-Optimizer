@@ -6,7 +6,7 @@ The experiment follows one controlled car over 62 laps at the Singapore Grand Pr
 
 ## Decision methodology
 
-The finite-horizon problem has a latent simulator state $s_t$, observable information $o_t$, feasible actions $\mathcal{A}(s_t)$, transition dynamics, and reward $r_t$. The policy selects an action using observations and the legal-action mask. True degradation, future race-control phases, and future time-loss noise are hidden. An observation-based policy therefore operates under partial observability; the deterministic, fully known-cost specialization admits exact dynamic programming.
+The finite-horizon problem has a latent simulator state $s_t$, observable information $o_t$, feasible actions $\mathcal{A}(s_t)$, transition dynamics, and reward $r_t$. The policy selects an action using observations and the legal-action mask. True degradation, future race-control phases, and future time-loss noise are hidden. An observation-based policy therefore operates under partial observability; the deterministic, fully known-cost specialization admits exact dynamic programming..
 
 ### One simulator step
 
