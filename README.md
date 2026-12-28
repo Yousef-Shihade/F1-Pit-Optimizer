@@ -10,6 +10,10 @@ University of Haifa · Department of Information Systems · Academic Year 2026�
 
 This project evaluates adaptive Formula 1 pit-stop decisions under uncertain tire degradation and safety-car periods. The experimental environment models one controlled car at the Singapore Grand Prix in dry conditions.
 
+## Interactive race dashboard
+
+[Open the dashboard guide](dashboard/README.md) to run a live simulation and follow the car around Singapore. Track tire age, safety car periods and pit decisions lap by lap. To compare four strategies across 3,072 saved races, open `dashboard/index.html` locally and choose **Study replay**. Replay works offline without Python.
+
 ## What does the agent save?
 
 A driver starts on medium tires. At the beginning of each lap, the strategy decides whether to stay out or change tires at lap end. The fixed plan switches to soft tires after lap 28. The learned strategy sees tire inventory, track phase and recent pace, while future cautions and actual degradation remain hidden.
