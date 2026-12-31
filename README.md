@@ -105,6 +105,7 @@ All stages contain their methodology, outputs and limitations. The artifacts and
 | 5. Train the RL agent | [Reinforcement learning policies](05_rl_training/README.md) | Verified tabular Q-learning, six runs with three matched seeds, selected policies, and paired validation |
 | 6. Evaluate the strategies | [Held-out evaluation](06_experiments/README.md) | Paired test comparisons, stress tests and Singapore 2025 replay |
 | 7. Final report | [Report](Report/) | [19-page final report (PDF)](Report/Report.pdf) |
+| 8. Extension after the report | [PPO agent](08_ppo/README.md) | Masked PPO trained at the matched 6,000-race budget. It did not beat the fixed schedule or the matched Double DQN, and it is not part of the final report |
 
 ## Data acquisition
 
